@@ -1,74 +1,67 @@
 # 第一声鼓掌之后：零星几声还是掌声雷动？
 
-概率论期末 Project 的**代码**：输入参数，输出统计数据与图像。
-只依赖 Python + numpy + matplotlib，Windows / macOS / Linux 都能跑（不需要虚拟环境、不需要其它工具）。
+## 模型
 
-## 一分钟看懂模型
+观众坐成 `Lx × Ly` 的方阵，每人看得见以自己为中心、半径 `r` 的一小块方格，
+内圈恰好看得见 `D = (2r+1)² − 1` 人；贴墙的人看得见的人更少。
+模型假设第 0 轮只有坐在正中的带头者鼓掌；之后每个未鼓掌的人看见 `c` 人在拍，
+就以 `g(c) = 1 − (1−q)^c` 独立跟拍；某一轮没人跟，模拟结束。
 
-观众坐成 `Lx × Ly` 的方阵，每人看得见以自己为中心、半径 `r` 的一小块方格（棋盘距离），
-内圈恰好看得见 `D = (2r+1)² − 1` 人；贴墙的人看得见的人更少，越界不计（真实边界）。
-第 0 轮只有坐在正中的带头者鼓掌；之后每个未鼓掌的人看见 `c` 人在拍，
-就以 `g(c) = 1 − (1−q)^c` 独立跟拍；某一轮没人跟，过程就真的结束。
+随机试验是 `N` 名观众按轮次各自决定「拍／不拍」；`X_t` 是第 `t` 轮鼓掌人数，
+终态人数 `S`，持续轮数 `T`。三种结局：熄火 `S = m0`、寥寥几人 `m0 < S < τN`、
+掌声雷动 `S ≥ τN`。
 
-三条公式（对应教材 §2.3 / §5.1）：
+## 参数定义
 
-| 结论 | 公式 |
-|---|---|
-| 一个人被说服的概率 | `g(c) = 1 − (1−q)^c` |
-| 熄火概率（精确） | `P(S = m0) = (1−q)^W`，正中带头时 `W = m0·D` |
-| 点火门槛（期望线性性） | `E[新增] = m0·D·q ≥ 1  ⟹  r* = (√(1 + 1/(m0q)) − 1) / 2` |
+| 参数 | 含义 | 默认值 |
+|---|---|---|
+| `--lx` `--ly` | 大厅横向、纵向座位数，人数 `N = lx·ly` | 31 / 21（651 座） |
+| `--m0` | 带头人数，1 或 2（两人相距 `2r+1` 座，视野不重叠） | 1 |
+| `--q` | 传染力：一个鼓掌声说服你的概率 | 0.02 |
+| `--tau` | 「雷动」阈值：终态人数 `≥ tau·N` 记为雷动 | 0.5 |
+| `--seed` | 随机种子，同种子结果可复现 | 20261201 |
+| `--rs` | 可见半径扫描，必须包含 1 2 3 4 8 | 1 2 3 4 5 6 8 10 |
+| `--qs` | 传染力扫描，`--q` 会自动并入 | 0.01 0.02 0.03 0.05 0.08 0.12 |
+| `--fast` | 抽样量缩到 1/10，调参用 | 关 |
+| `--no-plots` | 只算统计量，不出图 | 关 |
+| `--dpi` | 出图分辨率 | 200 |
 
-`q = 0.02`、`m0 = 1` 时 `r* = 3.07`：看得见周围三圈（48 人）就够；模拟的 50% 临界是 2.9。
-
-## 跑起来（Windows 与 macOS/Linux 相同）
+## 运行
 
 ```bash
-pip install -r requirements.txt      # 只有 numpy 和 matplotlib
+pip install -r requirements.txt
 python run.py                        # 用默认参数跑一遍
 python run.py --help                 # 看全部参数
-python run.py --fast                 # 抽样量缩到 1/10，几十秒出结果
+python run.py --fast                 # 抽样量缩到 1/10
 ```
 
-常见改法：
+修改参数：
 
 ```bash
 python run.py --lx 41 --ly 27        # 换大厅长宽（座位数 = lx*ly）
 python run.py --q 0.03               # 换传染力
 python run.py --tau 0.3              # 换「雷动」的定义（终态人数 >= tau*N）
 python run.py --m0 2                 # 两个带头者
+python run.py --seed 114514          # 换随机种子（任何整数，同种子结果可复现）
 python run.py --rs 1 2 3 4 5 6 8 10 --qs 0.01 0.02 0.05   # 换扫描网格
 python run.py --no-plots             # 只算统计量
 ```
 
-## 输出
+## 交付产物
 
-```
-results/key_numbers.json   全部统计量（唯一数据源）
-results/phase.csv          q × r 的雷动概率相图
-results/composition.csv    三种结局的占比随 r 的变化
-results/table1.csv         解析值 vs 模拟值（含 95% 区间与误差）
-results/robust.csv         三个大小不同的大厅（边界稳健性）
-results/layout.csv         环形 vs 方形（同可见人数）
-figures/fig1_hall.png      大厅与视野示意
-figures/fig2_phase.png     相图 + 三种结局构成（主图）
-figures/fig3_leaders.png   一个带头者 vs 两个
-figures/fig4_sizes.png     终态人数分布
-```
+代码产出：
 
-运行时还会在终端打印四张小表：运行参数、三条公式的解析值、三种结局占比、解析 vs 模拟对照。
+| 文件 | 内容 |
+|---|---|
+| `results/key_numbers.json` | 全部统计量（唯一数据源） |
+| `results/phase.csv` | `q × r` 的雷动概率相图 |
+| `results/composition.csv` | 三种结局的占比随 `r` 的变化 |
+| `results/table1.csv` | 解析值 vs 模拟值（95% 区间、相对误差、样本量） |
+| `results/robust.csv` | 三个不同大小大厅的边界对照 |
+| `results/layout.csv` | 环形与方形在相同可见人数下的对照 |
+| `figures/fig1_hall.png` | 大厅与视野示意 |
+| `figures/fig2_phase.png` | 相图 + 三种结局构成（主图） |
+| `figures/fig3_leaders.png` | 一个带头者 vs 两个 |
+| `figures/fig4_sizes.png` | 终态人数分布 |
 
-## 文件
-
-```
-run.py                     唯一入口：解析参数 → 跑实验 → 出图 → 打印统计
-src/applause/model.py      方形大厅 Grid（视野、边界度数、带头者）与蒙特卡洛引擎
-src/applause/theory.py     三条公式与三种临界半径（闭式 / 整数扫描 / 有限大厅）
-src/applause/experiments.py 相图、结局构成、对照表、边界与布局稳健性（写 results/）
-src/applause/plots.py      出图
-tests/test_theory.py       8 项自检（可选：pip install pytest 后运行 python -m pytest）
-```
-
-## 参考
-
-[1] Granovetter M. Threshold Models of Collective Behavior. *AJS*, 1978, 83(6): 1420–1443.
-[2] Watts D J. A simple model of global cascades on random networks. *PNAS*, 2002, 99(9): 5766–5771.
+终端同时打印四张小表：运行参数、三条公式的解析值、三种结局占比、解析 vs 模拟对照。
