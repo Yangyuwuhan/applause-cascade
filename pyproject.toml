@@ -1,0 +1,11 @@
+[project]
+name = "applause-cascade"
+version = "3.0.0"
+description = "第一声鼓掌之后：零星几声还是掌声雷动？（概率论期末 Project 代码）"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "matplotlib>=3.7"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

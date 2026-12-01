@@ -1,0 +1,4 @@
+# 只需要这两个（Windows / macOS / Linux 通用）
+numpy>=1.24
+matplotlib>=3.7
+# 可选：想跑 tests/ 里的自检再加 pytest
