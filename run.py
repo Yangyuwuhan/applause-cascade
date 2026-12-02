@@ -10,9 +10,9 @@
     python run.py --help                   # 看全部参数
 
 输出：
-    results/key_numbers.json   全部统计量（唯一数据源）
-    results/*.csv              相图、结局构成、对照表、稳健性、布局对照
-    figures/*.png              相图与结局构成、大厅示意、双带头者、终态分布
+    docs/results/key_numbers.json   全部统计量（唯一数据源）
+    docs/results/*.csv              相图、结局构成、对照表、稳健性、布局对照
+    docs/figures/*.png              相图与结局构成、大厅示意、双带头者、终态分布
 """
 
 from __future__ import annotations
@@ -171,17 +171,17 @@ def main(argv=None) -> int:
         from applause.plots import figure_all
 
         print("\n生成图像 ...", flush=True)
-        pngs = figure_all(kn, cfg, out_dir=ROOT / "figures", dpi=args.dpi)
+        pngs = figure_all(kn, cfg, out_dir=ROOT / "docs" / "figures", dpi=args.dpi)
         for p in pngs:
             print(f"  · {Path(p).relative_to(ROOT)}")
 
     print_summary(kn, cfg)
     print("\n输出文件：")
-    print(f"  {Path('results/key_numbers.json')}  （全部统计量的唯一数据源）")
+    print(f"  {Path('docs/results/key_numbers.json')}  （全部统计量的唯一数据源）")
     for name in ("phase.csv", "composition.csv", "table1.csv", "robust.csv", "layout.csv"):
-        print(f"  results/{name}")
+        print(f"  docs/results/{name}")
     if not args.no_plots:
-        print("  figures/*.png")
+        print("  docs/figures/*.png")
     print(f"\n完成，用时 {time.time() - t0:.1f} 秒。")
     return 0
 

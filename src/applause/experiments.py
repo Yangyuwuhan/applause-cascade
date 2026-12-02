@@ -1,7 +1,7 @@
 """数值实验：相图、结局构成、解析对照、边界稳健性、双带头者、布局对照。
 
 所有随机性都由 derive_seed(seed, ...) 派生，固定种子即可数值逐项复现
-（results/key_numbers.json 里只有生成时间会变）。
+（docs/results/key_numbers.json 里只有生成时间会变）。
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ from .theory import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT / "results"
+RESULTS = ROOT / "docs" / "results"
 
 
 
@@ -490,4 +490,3 @@ def _write_layout_csv(path: Path, layout: dict) -> None:
         w.writeheader()
         for row in layout["rows"]:
             w.writerow({k: (f"{v:.4f}" if isinstance(v, float) else v) for k, v in row.items()})
-

@@ -47,24 +47,30 @@ python run.py --rs 1 2 3 4 5 6 8 10 --qs 0.01 0.02 0.05   # 换扫描网格
 python run.py --no-plots             # 只算统计量
 ```
 
+## 文档
+
+- [模型详解](docs/模型详解.md)：三条公式、临界半径、边界处理与常见误解
+- [问答清单](docs/问答清单.md)：答辩用的一页问答
+- 默认结果：[docs/results](docs/results/) 与 [docs/figures](docs/figures/)
+
 ## 交付产物
 
 仓库里已经存了一份**默认参数**（31×21 座、q = 0.02、1 人带头、种子 20261201）的运行结果，
-可以直接打开看，不必先跑；换参数重跑会覆盖这两目录。
+放在 `docs/results/` 与 `docs/figures/`，可以直接打开看，不必先跑；换参数重跑会覆盖这两目录。
 
 代码产出：
 
 | 文件 | 内容 |
 |---|---|
-| `results/key_numbers.json` | 全部统计量（唯一数据源） |
-| `results/phase.csv` | `q × r` 的雷动概率相图 |
-| `results/composition.csv` | 三种结局的占比随 `r` 的变化 |
-| `results/table1.csv` | 解析值 vs 模拟值（95% 区间、相对误差、样本量） |
-| `results/robust.csv` | 三个不同大小大厅的边界对照 |
-| `results/layout.csv` | 环形与方形在相同可见人数下的对照 |
-| `figures/fig1_hall.png` | 大厅与视野示意 |
-| `figures/fig2_phase.png` | 相图 + 三种结局构成（主图） |
-| `figures/fig3_leaders.png` | 一个带头者 vs 两个 |
-| `figures/fig4_sizes.png` | 终态人数分布 |
+| `docs/results/key_numbers.json` | 全部统计量（唯一数据源） |
+| `docs/results/phase.csv` | `q × r` 的雷动概率相图 |
+| `docs/results/composition.csv` | 三种结局的占比随 `r` 的变化 |
+| `docs/results/table1.csv` | 解析值 vs 模拟值（95% 区间、相对误差、样本量） |
+| `docs/results/robust.csv` | 三个不同大小大厅的边界对照 |
+| `docs/results/layout.csv` | 环形与方形在相同可见人数下的对照 |
+| `docs/figures/fig1_hall.png` | 大厅与视野示意 |
+| `docs/figures/fig2_phase.png` | 相图 + 三种结局构成（主图） |
+| `docs/figures/fig3_leaders.png` | 一个带头者 vs 两个 |
+| `docs/figures/fig4_sizes.png` | 终态人数分布 |
 
 终端同时打印四张小表：运行参数、三条公式的解析值、三种结局占比、解析 vs 模拟对照。

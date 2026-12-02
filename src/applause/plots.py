@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
 
-FIG_DIR = Path(__file__).resolve().parents[2] / "figures"
+FIG_DIR = Path(__file__).resolve().parents[2] / "docs" / "figures"
 
 INK = "#1b1b1b"
 RED = "#b5312f"
